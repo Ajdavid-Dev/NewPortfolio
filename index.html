@@ -1,439 +1,1051 @@
+
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>David Ajala — Product Designer</title>
-<meta name="description" content="David Ajala — Product Designer. Designing digital products that connect user needs with business growth." />
-<meta property="og:title" content="David Ajala — Product Designer" />
-<meta property="og:description" content="Designing digital products that connect user needs with business growth." />
-<meta property="og:type" content="website" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Someone Thought Of You Today ❤️</title>
+<meta name="description" content="A little birthday surprise for Adenike." />
+<meta name="theme-color" content="#2A0610" />
+<meta property="og:title" content="Someone Thought Of You Today ❤️" />
+<meta property="og:description" content="A little birthday surprise, just for you." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23D7263D' d='M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
 
-<!-- Fonts -->
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* Valentine palette */
+    --wine-950:#14020A;
+    --wine-900:#22040F;
+    --wine-800:#330716;
+    --wine-700:#4E0B22;
+    --crimson:#A3122F;
+    --red:#D7263D;
+    --rose:#F2577A;
+    --pink:#FF8FAB;
+    --blush:#FFD1DC;
+    --cream:#FFF5F2;
+    --gold:#E9B872;
+    --gold-2:#C9945A;
+    --text:#FFF1F3;
+    --text-soft:rgba(255,222,230,.74);
+    --ink:#3A0A16;
+    --ink-soft:#7A3A48;
+    --serif:"Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+    --sans:"Jost", "Helvetica Neue", Arial, sans-serif;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+  }
 
-<!-- Tailwind (CDN) + shared config -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="tailwind-config.js"></script>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:var(--sans);
+    color:var(--text);
+    background:var(--wine-900);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+  }
 
-<!-- Custom styles -->
-<link rel="stylesheet" href="styles.css" />
+  /* ---------- Atmosphere ---------- */
+  .bg{
+    position:fixed; inset:0; z-index:0;
+    background:
+      radial-gradient(70vmax 60vmax at 0% 0%, rgba(215,38,61,.55), transparent 60%),
+      radial-gradient(60vmax 60vmax at 100% 100%, rgba(242,87,122,.35), transparent 62%),
+      radial-gradient(45vmax 45vmax at 95% 5%, rgba(163,18,47,.45), transparent 65%),
+      radial-gradient(50vmax 40vmax at 10% 100%, rgba(233,184,114,.14), transparent 65%),
+      linear-gradient(165deg, var(--wine-800) 0%, var(--wine-900) 55%, var(--wine-950) 100%);
+    transition:filter 1.6s var(--ease);
+  }
+  .bg::after{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(ellipse at center, transparent 45%, rgba(10,0,4,.55) 100%);
+  }
+  body[data-name="else"] .bg{filter:saturate(.75) brightness(.92)}
+  body[data-name="letter"] .bg{filter:saturate(1.1)}
+  body[data-name="final"] .bg{filter:saturate(1.2) brightness(1.08)}
+  .grain{
+    position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.07; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  canvas{position:fixed; inset:0; pointer-events:none}
+  #petals{z-index:2}
+  #confetti{z-index:60}
+
+  .frame{
+    position:fixed; z-index:3; pointer-events:none;
+    inset:max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)) 10px;
+    border:1px solid rgba(233,184,114,.32);
+    border-radius:20px;
+  }
+  .frame::after{
+    content:""; position:absolute; inset:5px; border-radius:16px;
+    border:1px solid rgba(255,143,171,.12);
+  }
+
+  /* ---------- Floating hearts ---------- */
+  #hearts{position:fixed; inset:0; z-index:4; pointer-events:none; overflow:hidden; opacity:0; transition:opacity 1.2s var(--ease)}
+  body.hearts-on #hearts{opacity:1}
+  .float-heart{
+    position:absolute; bottom:-40px; display:block;
+    animation:rise var(--dur,9s) cubic-bezier(.33,.1,.6,1) forwards;
+    filter:drop-shadow(0 0 10px rgba(242,87,122,.55));
+  }
+  .float-heart svg{width:100%; height:100%; fill:currentColor; display:block}
+  @keyframes rise{
+    0%{transform:translate(0,0) rotate(0) scale(.6); opacity:0}
+    12%{opacity:var(--o,.7)}
+    50%{transform:translate(var(--sway,20px),-55vh) rotate(var(--rot,10deg)) scale(1)}
+    85%{opacity:var(--o,.7)}
+    100%{transform:translate(calc(var(--sway,20px) * -.4),-112vh) rotate(0) scale(.9); opacity:0}
+  }
+
+  /* ---------- Progress ---------- */
+  .progress{
+    position:fixed; z-index:20; left:50%; transform:translateX(-50%);
+    top:calc(max(10px, env(safe-area-inset-top)) + 18px);
+    display:flex; gap:6px; width:min(260px, 60vw);
+  }
+  .edge{position:fixed; left:0; right:0; z-index:15; pointer-events:none}
+  .edge.top{top:0; height:calc(max(10px, env(safe-area-inset-top)) + 56px); background:linear-gradient(180deg, rgba(26,3,12,.92), rgba(26,3,12,0))}
+  .edge.bottom{bottom:0; height:calc(max(10px, env(safe-area-inset-bottom)) + 120px); background:linear-gradient(0deg, rgba(20,2,10,.96) 25%, rgba(20,2,10,0))}
+  .progress span{flex:1; height:2px; border-radius:2px; background:rgba(255,209,220,.16); overflow:hidden; position:relative}
+  .progress span::after{
+    content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--rose), var(--gold));
+    transform:scaleX(0); transform-origin:left; transition:transform .9s var(--ease-out);
+    box-shadow:0 0 8px rgba(242,87,122,.8);
+  }
+  .progress span.done::after{transform:scaleX(1)}
+
+  /* ---------- Stage & screens ---------- */
+  .stage{position:fixed; inset:0; z-index:10}
+  .screen{
+    position:absolute; inset:0; display:flex;
+    overflow-y:auto; overflow-x:hidden;
+    -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+    padding:0 28px;
+    opacity:0; visibility:hidden;
+    transform:translateY(26px) scale(.985);
+    filter:blur(6px);
+    transition:opacity .7s var(--ease), transform .9s var(--ease-out), filter .7s var(--ease), visibility 0s linear .9s;
+    scrollbar-width:none;
+  }
+  .screen::-webkit-scrollbar{display:none}
+  .screen.is-active{
+    opacity:1; visibility:visible; transform:none; filter:none;
+    transition:opacity 1s var(--ease) .38s, transform 1.2s var(--ease-out) .38s, filter 1s var(--ease) .38s, visibility 0s;
+  }
+  .screen.is-leaving{transform:translateY(-22px) scale(.99)}
+  .inner{
+    margin:auto; width:100%; max-width:34rem; text-align:center; position:relative;
+    padding:calc(max(10px, env(safe-area-inset-top)) + 60px) 0 calc(max(10px, env(safe-area-inset-bottom)) + 104px);
+  }
+  .inner.letter{text-align:left; max-width:32rem}
+  .inner.wide{max-width:40rem}
+  .inner.paper-wrap{max-width:36rem}
+
+  .r{opacity:0; transform:translateY(16px); transition:opacity 1s var(--ease), transform 1.2s var(--ease-out)}
+  .is-active .r{opacity:1; transform:none; transition-delay:calc(var(--d,0s) + .45s)}
+
+  /* ---------- Typography ---------- */
+  .eyebrow{
+    font-family:var(--sans); font-weight:400; text-transform:uppercase;
+    font-size:.68rem; letter-spacing:.32em; color:var(--gold);
+    display:inline-flex; align-items:center; justify-content:center; gap:.9em;
+    line-height:1.7; text-wrap:balance; max-width:100%;
+  }
+  .eyebrow::before,.eyebrow::after{content:""; width:22px; height:1px; background:currentColor; opacity:.6; flex:none}
+  .letter .eyebrow::before{display:none}
+  @media (max-width:480px){
+    .eyebrow{letter-spacing:.24em; font-size:.64rem}
+    .eyebrow::before,.eyebrow::after{width:14px}
+  }
+
+  .display{
+    font-family:var(--serif); font-weight:400;
+    font-size:clamp(2.9rem, 13vw, 5.4rem);
+    line-height:1.02; letter-spacing:-.01em; margin:1.1rem 0 0; color:var(--text);
+  }
+  .title{
+    font-family:var(--serif); font-weight:400;
+    font-size:clamp(2.2rem, 9.5vw, 3.8rem);
+    line-height:1.06; letter-spacing:-.005em; margin:1rem 0 0; color:var(--text);
+  }
+  .display em,.title em{
+    font-style:italic;
+    background:linear-gradient(100deg, var(--pink) 0%, var(--rose) 45%, var(--gold) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    padding-right:.06em;
+  }
+  .ic{display:inline-block; width:.5em; height:.5em; fill:var(--rose); vertical-align:.12em; margin-left:.14em; filter:drop-shadow(0 0 10px rgba(242,87,122,.7))}
+  .ic.beat{animation:beat 2.4s var(--ease) infinite; transform-origin:center}
+  @keyframes beat{0%,100%{transform:scale(1)}10%{transform:scale(1.16)}20%{transform:scale(1)}30%{transform:scale(1.08)}40%{transform:scale(1)}}
+
+  .rule{width:64px; height:1px; margin:1.8rem auto; background:linear-gradient(90deg, transparent, var(--gold), transparent); position:relative}
+  .rule::after{content:""; position:absolute; left:50%; top:50%; width:5px; height:5px; background:var(--gold); transform:translate(-50%,-50%) rotate(45deg)}
+  .letter .rule{margin:1.6rem 0}
+
+  .lede{
+    font-family:var(--serif); font-style:italic;
+    font-size:clamp(1.25rem, 4.8vw, 1.55rem); line-height:1.55; color:var(--text-soft);
+    max-width:26rem; margin:0 auto;
+  }
+  .body p{font-family:var(--serif); font-size:clamp(1.18rem, 4.4vw, 1.38rem); line-height:1.7; color:var(--text); margin:0 0 1.1em; text-wrap:pretty}
+  .body p:last-child{margin-bottom:0}
+  .body .soft{color:var(--text-soft)}
+  .dropcap::first-letter{font-family:var(--serif); font-style:italic; color:var(--rose); float:left; font-size:3.6em; line-height:.82; padding:.06em .1em 0 0}
+  .em-line{font-style:italic; color:var(--pink)}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    font-family:var(--sans); font-weight:400; font-size:.82rem; letter-spacing:.16em; text-transform:uppercase;
+    border:0; cursor:pointer; border-radius:999px;
+    display:inline-flex; align-items:center; justify-content:center; gap:.7em;
+    transition:transform .4s var(--ease-out), box-shadow .4s var(--ease), background .4s var(--ease), color .4s var(--ease), opacity .4s;
+    -webkit-user-select:none; user-select:none;
+  }
+  .btn:focus-visible,.nav-btn:focus-visible,#candle:focus-visible,.polaroid:focus-visible,.lb-btn:focus-visible{outline:2px solid var(--gold); outline-offset:4px}
+  .btn-primary{
+    margin-top:2.4rem; padding:1.1rem 2rem; min-height:52px; color:#fff;
+    background:linear-gradient(135deg, var(--rose) 0%, var(--red) 55%, var(--crimson) 100%);
+    box-shadow:0 14px 40px -10px rgba(215,38,61,.75), 0 0 0 1px rgba(255,209,220,.18) inset;
+    position:relative; overflow:hidden;
+    animation:pulseGlow 3.2s ease-in-out infinite 2s;
+  }
+  @keyframes pulseGlow{0%,100%{box-shadow:0 14px 40px -10px rgba(215,38,61,.75), 0 0 0 1px rgba(255,209,220,.18) inset}50%{box-shadow:0 14px 56px -6px rgba(242,87,122,.95), 0 0 0 1px rgba(255,209,220,.28) inset}}
+  .btn-primary::before{
+    content:""; position:absolute; top:0; bottom:0; width:40%; left:-60%;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.3), transparent);
+    animation:sheen 4.5s var(--ease) infinite 2.2s;
+  }
+  @keyframes sheen{0%{left:-60%}35%,100%{left:130%}}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-primary:active{transform:translateY(0) scale(.98)}
+  .btn-primary svg{width:14px; height:14px; fill:var(--blush)}
+  .btn-ghost{
+    margin-top:1.6rem; padding:.95rem 1.6rem; min-height:48px;
+    color:var(--blush); background:rgba(255,255,255,.06);
+    box-shadow:inset 0 0 0 1px rgba(255,143,171,.35);
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .btn-ghost svg{width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+
+  /* ---------- Bottom navigation ---------- */
+  .nav{
+    position:fixed; z-index:20; left:50%; transform:translate(-50%, 0);
+    bottom:calc(max(10px, env(safe-area-inset-bottom)) + 18px);
+    width:min(30rem, calc(100% - 48px));
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    transition:opacity .7s var(--ease), transform .7s var(--ease-out);
+  }
+  body[data-name="opening"] .nav{opacity:0; pointer-events:none; transform:translate(-50%, 16px)}
+  .nav-btn{
+    height:48px; min-width:48px; border-radius:999px; border:0; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:.6em;
+    font-family:var(--sans); font-size:.74rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--blush); background:rgba(255,255,255,.07);
+    box-shadow:inset 0 0 0 1px rgba(255,143,171,.25), 0 10px 24px -16px rgba(0,0,0,.6);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    transition:background .35s var(--ease), transform .35s var(--ease-out), opacity .4s var(--ease);
+  }
+  .nav-btn:hover{background:rgba(255,255,255,.14)}
+  .nav-btn:active{transform:scale(.96)}
+  .nav-btn svg{width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
+  .nav-btn[disabled]{opacity:0; pointer-events:none}
+  #next{
+    padding:0 1.35rem 0 1.5rem; color:#fff;
+    background:linear-gradient(135deg, var(--rose), var(--red));
+    box-shadow:0 12px 30px -12px rgba(215,38,61,.85);
+  }
+  #next:hover{filter:brightness(1.08)}
+  .counter{font-family:var(--serif); font-style:italic; font-size:1rem; color:var(--text-soft); letter-spacing:.04em; transition:opacity .5s var(--ease)}
+  .counter b{font-weight:500; color:var(--pink)}
+  body[data-name="final"] .counter{opacity:0}
+
+  /* ---------- Birthday ---------- */
+  .glow{
+    position:absolute; left:50%; top:42%; width:min(120vw, 640px); aspect-ratio:1; transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(242,87,122,.32) 0%, rgba(215,38,61,.14) 38%, transparent 68%);
+    z-index:-1; pointer-events:none; animation:breathe 7s ease-in-out infinite;
+  }
+  @keyframes breathe{0%,100%{opacity:.75; transform:translate(-50%,-50%) scale(.96)}50%{opacity:1; transform:translate(-50%,-50%) scale(1.04)}}
+  .sparkles{display:flex; justify-content:center; gap:14px; margin-top:1.1rem}
+  .sparkles svg{width:12px; height:12px; fill:var(--gold); animation:twinkle 2.8s ease-in-out infinite}
+  .sparkles svg:nth-child(2){width:16px; height:16px; animation-delay:.5s; fill:var(--pink)}
+  .sparkles svg:nth-child(3){animation-delay:1s}
+  @keyframes twinkle{0%,100%{opacity:.35; transform:scale(.8) rotate(0)}50%{opacity:1; transform:scale(1.1) rotate(20deg)}}
+  .wish-text{margin-top:1.6rem}
+
+  /* ---------- Gallery ---------- */
+  .gallery{
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:22px 14px; margin-top:2.2rem;
+  }
+  @media (min-width:720px){ .gallery{grid-template-columns:repeat(3, 1fr); gap:34px 26px} }
+  .polaroid{
+    --tilt:0deg;
+    display:block; width:100%; border:0; cursor:zoom-in; text-align:center;
+    background:linear-gradient(180deg, #FFF9F6, #FBEDEA);
+    padding:8px 8px 0; border-radius:3px;
+    box-shadow:0 22px 40px -18px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.4) inset;
+    position:relative;
+    opacity:0; transform:translateY(24px) rotate(0deg) scale(.96);
+    transition:opacity .9s var(--ease), transform 1.1s var(--ease-out), box-shadow .4s var(--ease);
+  }
+  .is-active .polaroid{opacity:1; transform:rotate(var(--tilt)); transition-delay:calc(.75s + var(--i) * .12s)}
+  .is-active .polaroid:hover{transform:rotate(0deg) translateY(-6px) scale(1.03); transition-delay:0s; box-shadow:0 30px 50px -18px rgba(0,0,0,.8), 0 0 40px -10px rgba(242,87,122,.6)}
+  .polaroid::before{
+    content:""; position:absolute; top:-9px; left:50%; width:58px; height:18px; transform:translateX(-50%) rotate(-3deg);
+    background:rgba(255,143,171,.55); box-shadow:0 1px 2px rgba(0,0,0,.15); z-index:2;
+  }
+  .polaroid:nth-child(even)::before{transform:translateX(-50%) rotate(4deg); background:rgba(233,184,114,.55)}
+  .ph{display:block; aspect-ratio:4/5; overflow:hidden; position:relative; background:linear-gradient(145deg, #FFD1DC, #F2577A 60%, #A3122F)}
+  .ph img{width:100%; height:100%; object-fit:cover; display:block; transition:transform 1.2s var(--ease-out)}
+  .polaroid:hover .ph img{transform:scale(1.05)}
+  .ph .empty{
+    position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:.5rem;
+    color:rgba(255,245,242,.92); font-family:var(--sans); font-size:.62rem; letter-spacing:.24em; text-transform:uppercase;
+  }
+  .ph .empty svg{width:28px; height:28px; fill:rgba(255,245,242,.9)}
+  .polaroid.missing{cursor:default}
+  .polaroid.missing img{display:none}
+  .polaroid.missing .empty{display:flex}
+  .cap{
+    display:block; font-family:var(--serif); font-style:italic; color:var(--crimson);
+    font-size:clamp(.95rem, 3.6vw, 1.1rem); line-height:1.3; padding:.55rem .2rem .75rem; min-height:2.5rem;
+  }
+  .cap .no{font-family:var(--sans); font-style:normal; font-size:.6rem; letter-spacing:.28em; color:var(--gold-2); text-transform:uppercase}
+
+  /* Lightbox */
+  .lightbox{
+    position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
+    background:rgba(20,2,10,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    opacity:0; visibility:hidden; transition:opacity .45s var(--ease), visibility 0s linear .45s;
+    padding:72px 16px 96px;
+  }
+  .lightbox.open{opacity:1; visibility:visible; transition:opacity .45s var(--ease), visibility 0s}
+  .lb-fig{
+    max-width:min(92vw, 720px); max-height:100%; display:flex; flex-direction:column; align-items:center;
+    background:#FFF9F6; padding:10px 10px 0; border-radius:4px; box-shadow:0 40px 80px -30px rgba(0,0,0,.9), 0 0 80px -20px rgba(242,87,122,.45);
+    transform:scale(.94); transition:transform .5s var(--ease-out);
+  }
+  .lightbox.open .lb-fig{transform:none}
+  .lb-fig img{display:block; max-width:100%; max-height:calc(100dvh - 240px); object-fit:contain}
+  .lb-fig figcaption{font-family:var(--serif); font-style:italic; color:var(--crimson); font-size:1.15rem; padding:.7rem .5rem .9rem; text-align:center; min-height:2.6rem}
+  .lb-btn{
+    position:absolute; width:48px; height:48px; border-radius:999px; border:0; cursor:pointer;
+    background:rgba(255,255,255,.1); color:var(--blush);
+    box-shadow:inset 0 0 0 1px rgba(255,143,171,.3);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .lb-btn:hover{background:rgba(255,255,255,.18)}
+  .lb-btn svg{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+  .lb-close{top:calc(max(10px, env(safe-area-inset-top)) + 16px); right:20px}
+  .lb-prev{left:16px; bottom:calc(max(10px, env(safe-area-inset-bottom)) + 24px)}
+  .lb-next{right:16px; bottom:calc(max(10px, env(safe-area-inset-bottom)) + 24px)}
+  .lb-count{position:absolute; left:50%; transform:translateX(-50%); bottom:calc(max(10px, env(safe-area-inset-bottom)) + 38px); font-family:var(--serif); font-style:italic; color:var(--text-soft)}
+  @media (min-width:900px){
+    .lb-prev,.lb-next{top:50%; bottom:auto; transform:translateY(-50%)}
+    .lb-prev{left:32px} .lb-next{right:32px}
+  }
+
+  /* ---------- Wishes ---------- */
+  .wishes{list-style:none; margin:1.8rem 0 0; display:grid; gap:1.15rem}
+  .wishes li{
+    text-align:left; display:grid; grid-template-columns:3rem 1fr; align-items:start; gap:.4rem;
+    padding:1.1rem 1.15rem 1.15rem .9rem;
+    background:linear-gradient(135deg, rgba(255,143,171,.12), rgba(255,255,255,.03));
+    border:1px solid rgba(255,143,171,.22); border-radius:16px;
+    box-shadow:0 18px 40px -26px rgba(0,0,0,.7);
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    opacity:0; transform:translateY(18px) scale(.98);
+    transition:opacity 1s var(--ease), transform 1.2s var(--ease-out);
+  }
+  .is-active .wishes li{opacity:1; transform:none}
+  .is-active .wishes li:nth-child(1){transition-delay:1.05s}
+  .is-active .wishes li:nth-child(2){transition-delay:1.75s}
+  .is-active .wishes li:nth-child(3){transition-delay:2.45s}
+  .num{font-family:var(--serif); font-style:italic; font-size:2rem; line-height:1; color:var(--gold); text-align:center; padding-top:.1rem}
+  .wishes p{font-family:var(--serif); font-size:clamp(1.14rem, 4.3vw, 1.3rem); line-height:1.55; color:var(--text)}
+  .closing{margin-top:2rem; text-align:center; font-family:var(--serif); font-style:italic; font-size:clamp(1.35rem, 5.4vw, 1.75rem); line-height:1.45; color:var(--pink)}
+  .closing .ic{width:.62em; height:.62em; vertical-align:.02em}
+  .is-active .r.late{transition-delay:3.2s}
+  .is-active .r.later{transition-delay:3.5s}
+
+  /* ---------- Letter (paper) ---------- */
+  .paper{
+    position:relative; margin-top:3rem; text-align:left;
+    background:
+      radial-gradient(120% 80% at 50% 0%, #FFFDFB 0%, #FFF3EF 55%, #FBE4E2 100%);
+    color:var(--ink);
+    padding:3.4rem 1.6rem 2.2rem;
+    border-radius:6px;
+    box-shadow:0 50px 90px -40px rgba(0,0,0,.95), 0 0 90px -30px rgba(242,87,122,.55);
+    transform-origin:top center;
+  }
+  .paper::before{content:""; position:absolute; inset:10px; border:1px solid rgba(201,148,90,.35); border-radius:3px; pointer-events:none}
+  .paper.r{transform:translateY(24px) scaleY(.96)}
+  .is-active .paper.r{transform:none}
+  .seal{
+    position:absolute; top:-30px; left:50%; transform:translateX(-50%);
+    width:62px; height:62px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #F2577A 0%, #D7263D 40%, #8E0F28 100%);
+    box-shadow:0 8px 18px -6px rgba(90,5,20,.8), inset 0 -3px 6px rgba(0,0,0,.25), inset 0 3px 5px rgba(255,255,255,.25);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .seal::before{content:""; position:absolute; inset:6px; border-radius:50%; border:1.5px dashed rgba(255,209,220,.45)}
+  .seal svg{width:24px; height:24px; fill:#FFD1DC; filter:drop-shadow(0 1px 0 rgba(0,0,0,.25))}
+  .paper p{
+    font-family:var(--serif); font-size:clamp(1.14rem, 4.3vw, 1.3rem); line-height:1.72; color:var(--ink); margin:0 0 1.05em; text-wrap:pretty;
+  }
+  .paper .opening-line{font-size:clamp(1.3rem, 5vw, 1.6rem); line-height:1.45; font-style:italic; color:var(--crimson); text-align:center; margin-bottom:1.3em}
+  .paper .soft{color:var(--ink-soft); font-style:italic}
+  .paper .hl{font-style:italic; color:var(--crimson)}
+  .paper .divider{width:48px; height:1px; margin:1.4rem auto; background:linear-gradient(90deg, transparent, var(--gold-2), transparent)}
+  .paper .sign-off{
+    text-align:center; font-style:italic; color:var(--red); font-size:clamp(1.5rem, 6vw, 1.9rem); margin:1.6rem 0 0;
+  }
+  .paper .sign-off svg{width:.6em; height:.6em; fill:var(--red); vertical-align:.02em; margin-left:.15em}
+  .paper .r{transform:translateY(10px)}
+  @media (min-width:720px){ .paper{padding:3.8rem 3rem 2.6rem} }
+
+  /* ---------- Final: cake ---------- */
+  .cake-wrap{position:relative; width:min(230px, 62vw); margin:0 auto -.2rem}
+  .cake-wrap::before{
+    content:""; position:absolute; left:50%; top:46%; width:160%; aspect-ratio:1; transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(255,200,150,.35), rgba(242,87,122,.22) 40%, transparent 68%);
+    z-index:-1; animation:breathe 6s ease-in-out infinite;
+  }
+  .cake{width:100%; height:auto; display:block; overflow:visible; animation:float 6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  #candle{cursor:pointer; outline:none}
+  .flame{transform-box:view-box; transform-origin:120px 46px; animation:flicker 1.6s ease-in-out infinite; transition:opacity .5s var(--ease), transform .5s var(--ease)}
+  @keyframes flicker{0%,100%{transform:scale(1,1) rotate(-2deg)}25%{transform:scale(.94,1.06) rotate(1.5deg)}50%{transform:scale(1.04,.95) rotate(-1deg)}75%{transform:scale(.97,1.04) rotate(2deg)}}
+  .flame-glow{transform-box:view-box; transform-origin:120px 34px; animation:glow 2.2s ease-in-out infinite; transition:opacity .5s}
+  @keyframes glow{0%,100%{opacity:.6; transform:scale(1)}50%{opacity:1; transform:scale(1.18)}}
+  .blown .flame{opacity:0; animation:none; transform:scale(.2,.1)}
+  .blown .flame-glow{opacity:0; animation:none}
+  .smoke circle{opacity:0; transform-box:view-box; transform-origin:120px 40px}
+  .blown .smoke circle{animation:smoke 2.4s var(--ease) forwards}
+  .blown .smoke circle:nth-child(2){animation-delay:.25s}
+  .blown .smoke circle:nth-child(3){animation-delay:.5s}
+  @keyframes smoke{0%{opacity:0; transform:translate(0,0) scale(.4)}20%{opacity:.5}100%{opacity:0; transform:translate(var(--sx,6px),-38px) scale(2.2)}}
+  .hint{font-family:var(--sans); font-size:.68rem; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); margin-top:.9rem; min-height:1.2em; transition:opacity .5s var(--ease)}
+  .final-msg{margin-top:1.3rem}
+  .signature{margin-top:1.8rem; font-family:var(--serif); font-style:italic; font-size:clamp(1.3rem, 5vw, 1.6rem); color:var(--pink)}
+  .signature small{display:block; font-family:var(--sans); font-style:normal; font-size:.64rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); margin-bottom:.5rem}
+  .signature .ic{width:.6em; height:.6em; vertical-align:.04em}
+
+  @media (min-width:720px){
+    .frame{inset:18px}
+    .screen{padding-left:48px; padding-right:48px}
+    .eyebrow{font-size:.72rem}
+    .wishes li{grid-template-columns:3.6rem 1fr; padding:1.3rem 1.5rem 1.35rem 1rem}
+    .num{font-size:2.3rem}
+  }
+  @media (max-height:940px) and (min-width:720px){ .cake-wrap{width:190px} }
+  @media (min-height:941px) and (min-width:720px){ .cake-wrap{width:250px} }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important}
+    .screen,.screen.is-active,.r,.is-active .r,.wishes li,.polaroid{transition-duration:.3s !important; transition-delay:0s !important; filter:none !important}
+  }
+</style>
 </head>
 
-<body class="font-sans antialiased">
+<body data-name="opening">
 
-<!-- ===================== HEADER ===================== -->
-<header class="sticky top-0 z-40 glass">
-  <div class="max-w-[1180px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
-    <a href="#top" class="flex items-center gap-3">
-      <span class="relative w-9 h-9 grid place-items-center">
-        <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M16 5 L27 25 Q28 27 25 27 L7 27 Q4 27 5 25 Z" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/></svg>
-        <span class="absolute -right-0.5 bottom-1 w-2 h-2 rounded-full" style="background:var(--accent)"></span>
-      </span>
-      <!-- EDIT ME: email -->
-      <span class="text-sm font-medium underline decoration-1 underline-offset-4 decoration-[color:var(--muted)]">hey.@davidajala.com</span>
-    </a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1.5c.5 4.6 2.4 7.6 9 10.5-6.6 2.9-8.5 5.9-9 10.5-.5-4.6-2.4-7.6-9-10.5 6.6-2.9 8.5-5.9 9-10.5z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4v4.5H8"/></symbol>
+</svg>
 
-    <div class="flex items-center gap-2.5">
-      <button id="theme-toggle" class="w-11 h-11 grid place-items-center rounded-full border hair bg-[color:var(--surface)] hover:border-[color:var(--accent)] transition" aria-label="Toggle color theme">
-        <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="sun hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+<div class="bg" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<div id="hearts" aria-hidden="true"></div>
+<div class="frame" aria-hidden="true"></div>
+
+<div class="edge top" aria-hidden="true"></div>
+<div class="edge bottom" aria-hidden="true"></div>
+
+<div class="progress" id="progress" role="progressbar" aria-label="Progress" aria-valuemin="1"></div>
+
+<main class="stage" id="stage">
+
+  <!-- 1. Opening -->
+  <section class="screen is-active" data-name="opening" aria-labelledby="t-open">
+    <div class="inner">
+      <p class="eyebrow r" style="--d:.05s">Someone thought of you today</p>
+      <h1 class="display r" id="t-open" tabindex="-1" style="--d:.25s">Hey, <em>Adenike</em><svg class="ic beat" role="img" aria-label="heart"><use href="#i-heart"/></svg></h1>
+      <div class="rule r" style="--d:.55s"></div>
+      <p class="lede r" style="--d:.75s">Today is a special day, and I couldn't let it pass without leaving you a little something.</p>
+      <button class="btn btn-primary r" data-next style="--d:1.1s">
+        Open your surprise
+        <svg aria-hidden="true"><use href="#i-spark"/></svg>
       </button>
-      <button id="menu-btn" class="w-11 h-11 grid place-items-center rounded-full border hair bg-[color:var(--surface)] hover:border-[color:var(--accent)] transition" aria-label="Open menu" aria-expanded="false">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 17h18"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- menu overlay -->
-  <div id="menu" class="hidden border-t hair glass">
-    <nav class="max-w-[1180px] mx-auto px-5 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-[15px] font-medium">
-      <a href="#about" class="menu-link px-3 py-2 rounded-xl hover:bg-[color:var(--surface-2)] transition">About</a>
-      <a href="#process" class="menu-link px-3 py-2 rounded-xl hover:bg-[color:var(--surface-2)] transition">How I work</a>
-      <a href="#work" class="menu-link px-3 py-2 rounded-xl hover:bg-[color:var(--surface-2)] transition">Case Studies</a>
-      <a href="#skills" class="menu-link px-3 py-2 rounded-xl hover:bg-[color:var(--surface-2)] transition">Skills</a>
-      <a href="#contact" class="menu-link px-3 py-2 rounded-xl hover:bg-[color:var(--surface-2)] transition">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top" class="max-w-[1180px] mx-auto px-5 sm:px-8">
-
-  <!-- ===================== HERO ===================== -->
-  <section class="pt-14 sm:pt-20 pb-6" aria-label="Introduction">
-    <h1 class="font-bold tracking-tight leading-[1.08] text-[clamp(1.8rem,4.6vw,3.3rem)]">
-      <span class="intro-rise" style="animation-delay:.45s">Hi, I'm</span>
-            <span class="avatar-inline ph1 align-middle intro-pop" style="width:1.05em;height:1.05em;animation-delay:.1s">
-        <img src="img/me1.jpeg" class="w-full h-full object-cover">
-      </span>
-      <span class="intro-rise" style="animation-delay:.55s">David Ajala!</span>
-      <span class="intro-rise-block" style="display:block;animation-delay:.78s">
-        <span class="text-[color:var(--muted)] font-medium">I'm a </span><span class="text-[color:var(--accent)]">Product Designer</span>
-        
-        <!-- <span class="text-[color:var(--muted)] font-medium">building </span><span class="text-[color:var(--accent)]"><br>products people trust.</span> -->
-      </span>
-      
-      <!-- <span>Product Designer</span> -->
-    </h1>
-    <p class="abt">I design digital products that help startups and businesses transform ideas into intuitive, scalable experiences. My focus is on solving real user problems through research, strategy, and clean, functional design.</p>
-      
-    
-
-    <div class="mt-9 flex flex-col sm:flex-row sm:items-center gap-5 intro-rise-block" style="animation-delay:1s">
-      <div class="flex items-center gap-3">
-        <a href="#contact" class="btn btn-dark px-6 py-3.5 text-sm font-semibold magnetic">Book a call</a>
-        <a href="David Ajala CV.pdf" download class="btn btn-ghost px-6 py-3.5 text-sm font-semibold magnetic" download>My Resume</a>
-        <!-- <span class="inline-flex items-center gap-2 chip px-3.5 py-2 text-sm font-medium">
-           <span class="w-2 h-2 rounded-full" style="background:#1ec98b;box-shadow:0 0 0 3px color-mix(in srgb,#1ec98b 22%,transparent)"></span> Open to work
-        </span> --> 
-      </div>
-    
     </div>
   </section>
 
-  <!-- ===================== BENTO ROW 1 ===================== -->
-  <section id="about" class="mt-6 grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4 sm:gap-5" aria-label="About">
+  <!-- 2. Birthday message -->
+  <section class="screen" data-name="birthday" aria-labelledby="t-bday">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="eyebrow r" style="--d:.05s">On your birthday</p>
+      <h2 class="title r" id="t-bday" tabindex="-1" style="--d:.2s">Happy Birthday,<br><em>Adenike!</em></h2>
+      <div class="sparkles r" style="--d:.45s" aria-hidden="true">
+        <svg><use href="#i-spark"/></svg><svg><use href="#i-spark"/></svg><svg><use href="#i-spark"/></svg>
+      </div>
+      <div class="body wish-text">
+        <p class="r" style="--d:.7s">Today, I hope life gives you a thousand reasons to smile.</p>
+        <p class="r soft" style="--d:1.05s">I hope this new chapter brings you beautiful opportunities, unexpected happiness, genuine friendships, personal growth, and everything your heart has quietly been wishing for.</p>
+        <p class="r" style="--d:1.4s"><span class="em-line">You deserve to experience beautiful things,</span> and I genuinely hope this year is kind to you.</p>
+      </div>
+    </div>
+  </section>
 
-    <!-- Experience timeline -->
-    <div class="card lift reveal md:col-span-3 lg:col-span-4 p-6">
-      <p class="label mb-5">My Experience</p>
-      <ol class="relative pl-5">
-        <span class="absolute left-[3px] top-1 bottom-1 w-px" style="background:var(--hairline)"></span>
-        <li class="relative pb-5">
-          <span class="absolute -left-[18px] top-1.5 w-2.5 h-2.5 rounded-full" style="background:var(--accent)"></span>
-          <p class="font-semibold">Product Designer Techminte</p>
-          <p class="label">2024 — Now · Remote · Full-time</p>
-        </li>
-        <li class="relative pb-5">
-          <span class="absolute -left-[18px] top-1.5 w-2.5 h-2.5 rounded-full" style="background:var(--ink)"></span>
-          <p class="font-semibold">Product Designer Idealswift</p>
-          <p class="label">2021 — 2025 · Remote · Contract</p>
-        </li>
-        <li class="relative pb-5">
-          <span class="absolute -left-[18px] top-1.5 w-2.5 h-2.5 rounded-full" style="background:var(--ink)"></span>
-          <p class="font-semibold">Brand Designer Siryoung Tech. </p>
-          <p class="label">2023 — 2025 · Hybrid · Full-time</p>
-        </li>
-        <li class="relative">
-          <span class="absolute -left-[18px] top-1.5 w-2.5 h-2.5 rounded-full" style="background:var(--ink)"></span>
-          <p class="font-semibold">UI/UX Designer Taiwo Salam & Co.</p>
-          <p class="label">2023 — 2024 · Remote · Contract</p>
-        </li>
+  <!-- 3. Gallery -->
+  <section class="screen" data-name="gallery" aria-labelledby="t-gal">
+    <div class="inner wide">
+      <p class="eyebrow r" style="--d:.05s">A little catalogue of you</p>
+      <h2 class="title r" id="t-gal" tabindex="-1" style="--d:.2s">Moments worth <em>keeping</em></h2>
+      <p class="lede r" style="--d:.4s; margin-top:1rem">Tap any photo to see it up close.</p>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- 4. Something else -->
+  <section class="screen" data-name="else" aria-labelledby="t-else">
+    <div class="inner letter">
+      <p class="eyebrow r" style="--d:.05s">A little something I want you to know</p>
+      <h2 class="title r" id="t-else" tabindex="-1" style="--d:.2s">There's something <em>else&hellip;</em></h2>
+      <div class="rule r" style="--d:.4s"></div>
+      <div class="body">
+        <p class="r dropcap" style="--d:.6s">I know things didn't quite go the way I might have imagined, and that's okay.</p>
+        <p class="r" style="--d:.95s">But I wanted you to know that you're still someone who crosses my mind.</p>
+        <p class="r soft" style="--d:1.3s">Sometimes, certain people leave a pleasant impression without needing to become anything more, and I think that's a beautiful thing.</p>
+        <p class="r" style="--d:1.65s">I genuinely wish you happiness, Adenike. <span class="em-line">Not just today, but in all the little moments that make up your life.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Wishes -->
+  <section class="screen" data-name="wishes" aria-labelledby="t-wish">
+    <div class="inner">
+      <p class="eyebrow r" style="--d:.05s">My wish for you</p>
+      <h2 class="title r" id="t-wish" tabindex="-1" style="--d:.2s">If I could wish <em>three things</em> for you this year&hellip;</h2>
+      <ol class="wishes" aria-label="Three wishes">
+        <li><span class="num" aria-hidden="true">i.</span><p>May you find happiness in places you least expect.</p></li>
+        <li><span class="num" aria-hidden="true">ii.</span><p>May the opportunities you deserve find their way to you.</p></li>
+        <li><span class="num" aria-hidden="true">iii.</span><p>May you never run out of reasons to believe that beautiful things are still ahead.</p></li>
       </ol>
-    </div>
-
-    <!-- Playlist -->
-    <div class="card lift reveal md:col-span-3 lg:col-span-4 p-6 flex flex-col">
-      <p class="label mb-5">My Music Playlist</p>
-      <div class="relative h-36 grid place-items-center grow">
-        <span class="absolute w-32 h-44 rounded-2xl ph3 -rotate-12 -translate-x-12 shadow-lg"><img src="img/dimen.jpg" class="w-full h-full object-cover" style="border-radius: 8px;"></span>
-        <span class="absolute w-32 h-44 rounded-2xl ph2 rotate-6 translate-x-12 shadow-lg"><img src="img/meet.jpg" class="w-full h-full object-cover" style="border-radius: 8px;"></span>
-        <span class="relative w-32 h-44 rounded-2xl ph1 shadow-xl"><img src="img/back.jpg" class="w-full h-full object-cover" style="border-radius: 8px;"></span>
-      </div>
-      <div class="mt-5 flex items-center justify-between">
-        <p class="font-semibold">David's Playlist</p>
-        <!-- EDIT ME: Spotify link -->
-        <a href="https://music.youtube.com/playlist?list=PLakEBgNHcStC0hiSWvVRYDnWOVsFLDJcr&si=rzWxYEIViDqdp60l" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium hover:text-[color:var(--accent)] transition">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--accent)"><path d="M8 5v14l11-7z"/></svg> Play on Youtube Music
-        </a>
-      </div>
-    </div>
-
-    <!-- Reading -->
-    <div class="card lift reveal md:col-span-6 lg:col-span-4 p-6 flex flex-col">
-      <p class="label mb-1">What I'm Reading</p>
-      <!-- EDIT ME: book title/author -->
-      <p class="font-semibold leading-snug">Sprint:<br/> How to Solve Big Problems and Test New Ideas in Just Five Days</p> 
-      <p class="label">Jake Knapp</p>
-      <div class="mt-4 grow grid place-items-end justify-center overflow-hidden">
-        <div class="w-32 h-40 rounded-xl ph1 grid place-items-center translate-y-4 shadow-xl">
-          <span class="relative w-32 h-44 rounded-2xl ph1 shadow-xl"><img src="img/Sprint.jpg" class="w-full h-full object-cover" style="border-radius: 8px;"></span>
-          <!-- <span ><img src="sprint.jpg" class="w-full h-full object-cover"></span> -->
-        </div>
-      </div>
+      <div class="rule r late"></div>
+      <p class="closing r later">And above everything, may you always have peace in your heart.<svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></p>
     </div>
   </section>
 
-  <!-- ===================== BENTO ROW 2 ===================== -->
-  <section class="mt-4 sm:mt-5 grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4 sm:gap-5">
-
-    <!-- Map -->
-  <div class="card lift reveal md:col-span-2 lg:col-span-4 p-0 overflow-hidden min-h-[260px] relative">
-      <span class="absolute top-4 left-4 z-10 chip px-3 py-1.5 text-sm font-medium">Map</span>
-      <svg class="absolute inset-0 w-full h-full" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="400" height="320" fill="var(--surface-2)"/>
-        <g stroke="var(--muted)" stroke-width="0.8" opacity="0.5" fill="none">
-          <path d="M-20 60 H420 M-20 130 H420 M-20 210 H420 M-20 270 H420"/>
-          <path d="M60 -20 V340 M140 -20 V340 M230 -20 V340 M320 -20 V340"/>
-          <path d="M-20 30 L160 130 L300 90 L420 180" stroke-width="1.4" stroke="var(--accent)" opacity="0.55"/>
-          <path d="M20 300 L120 200 L210 240 L340 160 L420 200" stroke-width="1.2"/>
-          <path d="M0 160 L90 110 L180 180 L260 120" stroke-width="1"/>
-        </g>
-      </svg>
-      <div class="absolute inset-x-0 bottom-0 p-5 text-center">
-        <p class="font-semibold tracking-[0.25em] text-lg">Ile-Ife</p>
-        <p class="label tracking-[0.2em] text-[11px]">Osun State</p>
-        <p class="label text-[10px] mt-1">NIGERIA</p>
-      </div>
-    </div>
-
-    <!-- How I work (interactive steps) -->
-    <div id="process" class="card reveal md:col-span-4 lg:col-span-8 p-6 sm:p-8">
-      <p class="label mb-5">How I Work</p>
-      <div id="step-content">
-        <h3 class="font-bold text-xl sm:text-2xl tracking-tight" data-step-title>01 Discover</h3>
-        <p class="mt-3 text-[color:var(--ter)] leading-relaxed max-w-2xl" data-step-body>
-          Every great product starts with understanding. I align with stakeholders, uncover user needs, define business goals, and identify the problems worth solving.
-        </p>
-      </div>
-      <div id="step-tabs" class="mt-7 flex flex-wrap gap-2 p-1.5 rounded-full" style="background:var(--surface-2)">
-        <button class="step-tab btn-dark btn px-4 py-2 text-sm font-medium" data-i="0">Step 01</button>
-        <button class="step-tab btn px-4 py-2 text-sm font-medium text-[color:var(--muted)]" data-i="1">Step 02</button>
-        <button class="step-tab btn px-4 py-2 text-sm font-medium text-[color:var(--muted)]" data-i="2">Step 03</button>
-        <button class="step-tab btn px-4 py-2 text-sm font-medium text-[color:var(--muted)]" data-i="3">Step 04</button>
-        <button class="step-tab btn px-4 py-2 text-sm font-medium text-[color:var(--muted)]" data-i="4">Step 05</button>
-      </div>
+  <!-- 6. The letter -->
+  <section class="screen" data-name="letter" aria-labelledby="t-letter">
+    <div class="inner paper-wrap">
+      <p class="eyebrow r" style="--d:.05s">A letter for you</p>
+      <h2 class="title r" id="t-letter" tabindex="-1" style="--d:.2s">Sealed with <em>love</em></h2>
+      <article class="paper r" style="--d:.45s">
+        <div class="seal" aria-hidden="true"><svg><use href="#i-heart"/></svg></div>
+        <p class="opening-line r" style="--d:.9s">Happy birthday to a woman who, perhaps unknowingly, occupies a beautiful place in my heart.</p>
+        <p class="r" style="--d:1.2s"><span class="hl">Some people are like poetry; you don't have to understand every line to appreciate their beauty.</span> And somehow, you are one of those rare verses life allowed me to read, even if I may never get to call the story mine.</p>
+        <p class="r" style="--d:1.5s">If wishes could find their way into reality, I'd wish you a life as beautiful as your soul, a heart that never runs out of reasons to smile, and days that remind you just how special you are.</p>
+        <p class="r" style="--d:1.8s">May happiness find you in unexpected places, may your dreams never grow weary, and may life be gentle with you in all the ways the world sometimes isn't.</p>
+        <div class="divider r" style="--d:2s"></div>
+        <p class="soft r" style="--d:2.1s">Perhaps not every beautiful thing is meant to be ours. Some are simply meant to be admired, cherished, and wished well from a distance.</p>
+        <p class="r" style="--d:2.4s">Today, and always, I wish you nothing but beautiful things.</p>
+        <p class="sign-off r" style="--d:2.7s">Happy birthday.<svg aria-hidden="true"><use href="#i-heart"/></svg></p>
+      </article>
     </div>
   </section>
 
-  <!-- ===================== FEATURED WORK ===================== -->
-  <section id="work" class="mt-20 sm:mt-28" aria-label="Featured projects">
-    <div class="flex items-end justify-between gap-4 mb-7 reveal">
-      <h2 class="font-bold text-3xl sm:text-5xl tracking-tight">Case Studies</h2>
-      <span class="label hidden sm:block">06 case studies</span>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4 sm:gap-5">
-      <!-- == OWIWI == -->
-      <article class="card lift reveal md:col-span-6 lg:col-span-7 group">
-        <a href="case.html?p=owiwi" class="absolute inset-0 z-10" aria-label="Read the Owiwi case study"></a>
-        <div class="relative ph1 h-56 sm:h-72 overflow-hidden shrink-0">
-          <img class="absolute inset-0 w-full h-full object-cover" src="img/Owiwicvr.jpg" alt="Owiwi case study">
-          <div class="overlay absolute inset-0 grid place-items-center" style="background:color-mix(in srgb,var(--ink) 70%,transparent)">
-           <span class="btn bg-white text-[#141414] px-5 py-2.5 text-sm font-semibold">Read case study →</span>
-          </div>
-        </div>
-        <div class="p-6">
-          <!-- <div class="flex flex-wrap gap-x-3 gap-y-1 label mb-2">
-            <span>...</span>
-            <span>·</span>
-            <span>Product Designer</span>
-            <span>·</span>
-            <span>2025</span>
-          </div> -->
-          <!-- <h3 class="font-bold text-2xl tracking-tight">Owiwi - Own your time, feel at ease</h3> -->
-          <span class="tcase">Owiwi </span><span class="tcase2"> - Own your time, feel at ease</span>
-        
-          <p class="mt-2 text-[color:var(--ter)] leading-relaxed">An appointment scheduling platform that helps service-based businesses streamline bookings, reduce no-shows, and deliver a seamless customer experience.</p>
-        </div>
-      </article>
-
-      <!-- == THINA == -->
-      <article class="card lift reveal md:col-span-3 lg:col-span-5 group">
-        <a href="case.html?p=thina" class="absolute inset-0 z-10" aria-label="Read the Agrichain case study"></a>
-        <div class="relative ph1 h-56 sm:h-72 overflow-hidden shrink-0">
-          <img class="absolute inset-0 w-full h-full object-cover" src="img/thina.jpg" alt="Owiwi case study">
-          <div class="overlay absolute inset-0 grid place-items-center" style="background:color-mix(in srgb,var(--ink) 70%,transparent)">
-           <span class="btn bg-white text-[#141414] px-5 py-2.5 text-sm font-semibold">Read case study →</span>
-          </div>
-        </div>
-        <div class="p-6">
-          <!-- <div class="flex flex-wrap gap-x-3 gap-y-1 label mb-2"><span>Supply chain</span><span>·</span><span>Product Designer</span><span>·</span><span>2023</span></div> -->
-          <!-- <h3 class="font-bold text-2xl tracking-tight">Thina - Your Recovery Companion.</p></h3> -->
-          <span class="tcase">Thina </span><span class="tcase2"> - Your Recovery Companion.</span>
-          <p class="mt-2 text-[color:var(--ter)] leading-relaxed">A recovery platform that empowers individuals with the tools, guidance, and support needed to stay consistent throughout their healing journey.</p>
-        
-        </div>
-      </article>
-
-    <!-- == Dot == -->
-      <article class="card lift reveal md:col-span-3 lg:col-span-5 group">
-        <a href="case.html?p=dot" class="absolute inset-0 z-10" aria-label="Read the Agrichain case study"></a>
-        <div class="relative ph1 h-56 sm:h-72 overflow-hidden shrink-0">
-          <img class="absolute inset-0 w-full h-full object-cover" src="img/dotcv1.jpg" alt="Owiwi case study">
-          <div class="overlay absolute inset-0 grid place-items-center" style="background:color-mix(in srgb,var(--ink) 70%,transparent)">
-           <span class="btn bg-white text-[#141414] px-5 py-2.5 text-sm font-semibold">Read case study →</span>
-          </div>
-        </div>
-        <div class="p-6">
-          <!-- <div class="flex flex-wrap gap-x-3 gap-y-1 label mb-2"><span>Supply chain</span><span>·</span><span>Product Designer</span><span>·</span><span>2023</span></div> -->
-          <!-- <h3 class="font-bold text-2xl tracking-tight">Thina - Your Recovery Companion.</p></h3> -->
-          <span class="tcase">DotFood</span><span class="tcase2"> - Food Ordering, Simplified.</span>
-          <p class="mt-2 text-[color:var(--ter)] leading-relaxed">Reimagined the end-to-end ordering experience by improving information hierarchy, reducing cognitive load, and making every interaction faster and more intuitive.</p>
-        
-        </div>
-      </article>
-
-
-        <!-- == Boku == -->
-      <article class="card lift reveal md:col-span-6 lg:col-span-7 group">
-        <a href="case.html?p=boku" class="absolute inset-0 z-10" aria-label="Read the Owiwi case study"></a>
-        <div class="relative ph1 h-56 sm:h-72 overflow-hidden shrink-0">
-          <img class="absolute inset-0 w-full h-full object-cover" src="img/bokucvr.jpg" alt="Owiwi case study">
-          <div class="overlay absolute inset-0 grid place-items-center" style="background:color-mix(in srgb,var(--ink) 70%,transparent)">
-           <span class="btn bg-white text-[#141414] px-5 py-2.5 text-sm font-semibold">Read case study →</span>
-          </div>
-        </div>
-        <div class="p-6">
-          <!-- <div class="flex flex-wrap gap-x-3 gap-y-1 label mb-2">
-            <span>...</span>
-            <span>·</span>
-            <span>Product Designer</span>
-            <span>·</span>
-            <span>2025</span>
-          </div> -->
-          <!-- <h3 class="font-bold text-2xl tracking-tight">Owiwi - Own your time, feel at ease</h3> -->
-                  <span class="tcase">Bokugigs </span><span class="tcase2"> - Where Events Come Together.</span>
-          <p class="mt-2 text-[color:var(--ter)] leading-relaxed">BokuGigs simplifies event planning by bringing clients and event creatives together on a single platform. Users can discover verified professionals, compare options, book services, and manage event preparations with confidence.</p>
-        </div>
-      </article>
-
-      <!-- == Hardeverse == -->
-      <article class="card lift reveal md:col-span-6 lg:col-span-7 group">
-        <a href="case.html?p=harde" class="absolute inset-0 z-10" aria-label="Read the Hardeverse case study"></a>
-        <div class="relative ph1 h-56 sm:h-72 overflow-hidden shrink-0">
-          <img class="absolute inset-0 w-full h-full object-cover" src="img/Owiwicvr.jpg" alt="Owiwi case study">
-          <div class="overlay absolute inset-0 grid place-items-center" style="background:color-mix(in srgb,var(--ink) 70%,transparent)">
-           <span class="btn bg-white text-[#141414] px-5 py-2.5 text-sm font-semibold">Read case study →</span>
-          </div>
-        </div>
-        <div class="p-6">
-          <!-- <div class="flex flex-wrap gap-x-3 gap-y-1 label mb-2">
-            <span>...</span>
-            <span>·</span>
-            <span>Product Designer</span>
-            <span>·</span>
-            <span>2025</span>
-          </div> -->
-          <!-- <h3 class="font-bold text-2xl tracking-tight">Owiwi - Own your time, feel at ease</h3> -->
-          <span class="tcase">Hardeverse </span><span class="tcase2"> - Own your time, feel at ease</span>
-        
-          <p class="mt-2 text-[color:var(--ter)] leading-relaxed">An appointment scheduling platform that helps service-based businesses streamline bookings, reduce no-shows, and deliver a seamless customer experience.</p>
-        </div>
-      </article>
-
-      <!-- == THINA == -->
-      <article class="card lift reveal md:col-span-3 lg:col-span-5 group">
-        <a href="case.html?p=thina" class="absolute inset-0 z-10" aria-label="Read the Thina case study"></a>
-        <div class="relative ph1 h-56 sm:h-72 overflow-hidden shrink-0">
-          <img class="absolute inset-0 w-full h-full object-cover" src="img/thina.jpg" alt="Thina case study">
-          <div class="overlay absolute inset-0 grid place-items-center" style="background:color-mix(in srgb,var(--ink) 70%,transparent)">
-           <span class="btn bg-white text-[#141414] px-5 py-2.5 text-sm font-semibold">Read case study →</span>
-          </div>
-        </div>
-        <div class="p-6">
-          <!-- <div class="flex flex-wrap gap-x-3 gap-y-1 label mb-2"><span>Supply chain</span><span>·</span><span>Product Designer</span><span>·</span><span>2023</span></div> -->
-          <!-- <h3 class="font-bold text-2xl tracking-tight">Thina - Your Recovery Companion.</p></h3> -->
-          <span class="tcase">Thina </span><span class="tcase2"> - Your Recovery Companion.</span>
-          <p class="mt-2 text-[color:var(--ter)] leading-relaxed">A recovery platform that empowers individuals with the tools, guidance, and support needed to stay consistent throughout their healing journey.</p>
-        
-        </div>
-      </article>
-
-    </div>
-
-  </section>
-
- 
-
-  <!-- ===================== SKILLS ===================== -->
-  <section id="skills" class="mt-20 sm:mt-28" aria-label="Skills">
-    <h2 class="font-bold text-3xl sm:text-5xl tracking-tight mb-7 reveal">What I Bring</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-      <div class="card lift reveal p-6">
-        <p class="label mb-4">Craft</p>
-        <div class="flex flex-wrap gap-2">
-          <span class="chip px-3 py-1.5 text-sm">Product Design</span><span class="chip px-3 py-1.5 text-sm">UI Design</span><span class="chip px-3 py-1.5 text-sm">Interaction Design</span><span class="chip px-3 py-1.5 text-sm">Wireframing</span><span class="chip px-3 py-1.5 text-sm">Prototyping</span><span class="chip px-3 py-1.5 text-sm">Design Systems</span>
-        </div>
+  <!-- 7. Finale -->
+  <section class="screen" data-name="final" aria-labelledby="t-final">
+    <div class="inner">
+      <div class="cake-wrap r" style="--d:.05s">
+        <svg class="cake" id="cake" viewBox="0 0 240 224" role="img" aria-label="An elegant two-tier birthday cake with a single candle">
+          <defs>
+            <linearGradient id="gTop" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFD9E2"/><stop offset="1" stop-color="#F7B6C6"/></linearGradient>
+            <linearGradient id="gBottom" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFF8F4"/><stop offset="1" stop-color="#F6E2DC"/></linearGradient>
+            <linearGradient id="gShade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".08"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient>
+            <linearGradient id="gGold" x1="0" x2="1"><stop offset="0" stop-color="#B98549"/><stop offset=".5" stop-color="#F3D7A4"/><stop offset="1" stop-color="#B98549"/></linearGradient>
+            <linearGradient id="gFlame" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".55" stop-color="#FFC56B"/><stop offset="1" stop-color="#E9573E"/></linearGradient>
+            <radialGradient id="gGlow"><stop offset="0" stop-color="#FFD9A3" stop-opacity=".95"/><stop offset="1" stop-color="#FFD9A3" stop-opacity="0"/></radialGradient>
+            <pattern id="pStripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="8" height="8" fill="#FFF5F2"/><rect width="3.2" height="8" fill="#D7263D"/></pattern>
+          </defs>
+          <ellipse cx="120" cy="219" rx="34" ry="4.5" fill="#000" opacity=".35"/>
+          <path d="M110 200 h20 l5 17 h-30z" fill="url(#gGold)"/>
+          <ellipse cx="120" cy="200" rx="106" ry="9.5" fill="url(#gGold)"/>
+          <ellipse cx="120" cy="198" rx="100" ry="7" fill="#F8E6C8"/>
+          <rect x="40" y="128" width="160" height="70" rx="7" fill="url(#gBottom)"/>
+          <rect x="40" y="128" width="160" height="70" rx="7" fill="url(#gShade)"/>
+          <path id="drip1" fill="#D7263D"/>
+          <path d="M50 166 Q68 180 86 166 Q104 180 120 166 Q136 180 154 166 Q172 180 190 166" fill="none" stroke="url(#gGold)" stroke-width="1.3" stroke-linecap="round"/>
+          <g fill="#D7263D"><circle cx="86" cy="166" r="2.4"/><circle cx="120" cy="166" r="2.4"/><circle cx="154" cy="166" r="2.4"/></g>
+          <g id="beads1" fill="url(#gGold)"></g>
+          <rect x="72" y="80" width="96" height="52" rx="6" fill="url(#gTop)"/>
+          <rect x="72" y="80" width="96" height="52" rx="6" fill="url(#gShade)"/>
+          <path id="drip2" fill="#FFF8F4"/>
+          <g id="beads2" fill="url(#gGold)"></g>
+          <g transform="translate(94 113) scale(.32)" fill="#D7263D"><use href="#i-heart" x="-12" y="-12" width="24" height="24"/></g>
+          <g transform="translate(146 113) scale(.32)" fill="#D7263D"><use href="#i-heart" x="-12" y="-12" width="24" height="24"/></g>
+          <g transform="translate(120 116)"><circle r="4.4" fill="#A3122F"/><circle r="1.7" fill="#F3D7A4"/></g>
+          <g id="candle" tabindex="0" role="button" aria-label="Blow out the candle and make a wish">
+            <rect x="100" y="10" width="40" height="74" fill="transparent"/>
+            <circle class="flame-glow" cx="120" cy="34" r="24" fill="url(#gGlow)"/>
+            <rect x="116" y="48" width="8" height="34" rx="1.5" fill="url(#pStripe)"/>
+            <line x1="120" y1="44" x2="120" y2="49" stroke="#3A0A16" stroke-width="1.2" stroke-linecap="round"/>
+            <g class="flame">
+              <path d="M120 22 C127 31 128.5 40 120 46.5 C111.5 40 113 31 120 22Z" fill="url(#gFlame)"/>
+              <path d="M120 33 C123 37 123 42 120 45 C117 42 117 37 120 33Z" fill="#FFFBEF" opacity=".85"/>
+            </g>
+            <g class="smoke" fill="#D9C4C8">
+              <circle cx="120" cy="40" r="3" style="--sx:-5px"/>
+              <circle cx="120" cy="40" r="2.6" style="--sx:7px"/>
+              <circle cx="120" cy="40" r="2.2" style="--sx:-2px"/>
+            </g>
+          </g>
+        </svg>
       </div>
-      <div class="card lift reveal p-6">
-        <p class="label mb-4">Thinking</p>
-        <div class="flex flex-wrap gap-2">
-          <span class="chip px-3 py-1.5 text-sm">UX Research</span><span class="chip px-3 py-1.5 text-sm">User Testing</span><span class="chip px-3 py-1.5 text-sm">Branding</span><span class="chip px-3 py-1.5 text-sm">Accessibility</span><span class="chip px-3 py-1.5 text-sm">Strategy</span>
-        </div>
+      <p class="hint r" id="hint" style="--d:.3s">Tap the candle &amp; make a wish</p>
+      <h2 class="title r" id="t-final" tabindex="-1" style="--d:.45s">Happy Birthday Once Again, <em>Adenike!</em><svg class="ic beat" aria-hidden="true"><use href="#i-heart"/></svg></h2>
+      <div class="body final-msg">
+        <p class="r" style="--d:.75s">Keep smiling, keep growing, and keep being the beautiful person you are.</p>
+        <p class="r soft" style="--d:1.05s">I hope today reminds you how much of a gift your existence is.</p>
+        <p class="r" style="--d:1.35s"><span class="em-line">Enjoy your day. You deserve it.</span></p>
       </div>
-      <div class="card lift reveal p-6">
-        <p class="label mb-4">Tools</p>
-        <div class="flex flex-wrap gap-2">
-          <span class="chip px-3 py-1.5 text-sm">Figma</span><span class="chip px-3 py-1.5 text-sm">Framer</span><span class="chip px-3 py-1.5 text-sm">Adobe Illustrator</span><span class="chip px-3 py-1.5 text-sm">Adobe Photoshop</span><span class="chip px-3 py-1.5 text-sm">HTML</span><span class="chip px-3 py-1.5 text-sm">CSS</span><span class="chip px-3 py-1.5 text-sm">AI Tools</span>
-        </div>
-      </div>
+      <p class="signature r" style="--d:1.75s"><small>Signed</small>Someone who thought of you today.<svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></p>
+      <button class="btn btn-ghost r" id="replay" style="--d:2.1s"><svg aria-hidden="true"><use href="#i-replay"/></svg>Replay</button>
     </div>
   </section>
 
-  <!-- ===================== NOW & BEYOND ===================== -->
-
-  <section class="mt-20 sm:mt-28 grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4 sm:gap-5" aria-label="Now and beyond">
-    <div class="card reveal md:col-span-6 lg:col-span-7 p-6 sm:p-8">
-      <p class="label mb-5">Currently Building</p>
-      <ul class="space-y-3">
-        <li class="flex items-center justify-between gap-4 p-4 rounded-2xl" style="background:var(--surface-2)"><span><span class="block font-semibold">Flex</span><span class="label">Budgeting redefined</span></span><span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background:var(--accent-soft);color:var(--accent)">In progress</span></li>
-        <li class="flex items-center justify-between gap-4 p-4 rounded-2xl" style="background:var(--surface-2)"><span><span class="block font-semibold">Unbox Hospitality</span><span class="label">Operations management system for properties</span></span><span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background:var(--accent-soft);color:var(--accent)">In progress</span></li>
-      </ul>
-    </div>
-    <div class="md:col-span-6 lg:col-span-5 grid grid-cols-2 gap-4 sm:gap-5 content-start">
-      <div class="card lift reveal p-5"><div class="text-3xl mb-2">☕</div><p class="text-sm font-medium">Coffee lover</p></div>
-      <div class="card lift reveal p-5"><div class="text-3xl mb-2">🎧</div><p class="text-sm font-medium">Deep-work playlists</p></div>
-      <div class="card lift reveal p-5"><div class="text-3xl mb-2">🍿</div><p class="text-sm font-medium">Love movies</p></div>
-      <div class="card lift reveal p-5"><div class="text-3xl mb-2">🚀</div><p class="text-sm font-medium">Building products</p></div>
-    </div>
-</section>
-
-  <!-- ===================== TOOLBOX ===================== -->
-  <!-- <section class="mt-4 sm:mt-5 reveal" aria-label="Toolbox">
-    <div class="card py-7 overflow-hidden marquee-track">
-      <div class="flex w-max marquee gap-4 px-4">
-        <div class="flex gap-4">
-          <span class="chip px-5 py-3 font-medium whitespace-nowrap">Figma</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">Framer</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">Adobe CC</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">Notion</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">Webflow</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">Protopie</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">Maze</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">Linear</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">After Effects</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">AI Tools</span>
-        </div>
-        <div class="flex gap-4" aria-hidden="true">
-          <span class="chip px-5 py-3 font-medium whitespace-nowrap">Figma</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">Framer</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">Adobe CC</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">Notion</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">Webflow</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">Protopie</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">Maze</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">Linear</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">After Effects</span><span class="chip px-5 py-3 font-medium whitespace-nowrap">AI Tools</span>
-        </div>
-      </div>
-    </div>
-  </section> -->
-
-  <!-- ===================== CONTACT ===================== -->
-  <section id="contact" class="mt-20 sm:mt-28" aria-label="Contact">
-    <div class="card reveal p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10">
-      <div class="flex flex-col justify-between">
-        <div>
-          <h2 class="font-bold text-3xl sm:text-5xl tracking-tight leading-[1.02]">Have a project in mind?</h2>
-          <p class="mt-4 text-[color:var(--ter)] max-w-md leading-relaxed">Tell me about your project, I usually reply within one business day.</p>
-        </div>
-        <div class="mt-8 flex flex-wrap gap-2.5">
-          <!-- EDIT ME: real links -->
-          <a href="mailto:ajaladavid75@gmail.com" class="chip px-4 py-2.5 text-sm font-medium">Email: ajaladavid75@gmail.com</a>
-          <a href="https://www.linkedin.com/in/ajala-david/" class="chip px-4 py-2.5 text-sm font-medium">LinkedIn</a>
-          <!-- <a href="#" class="chip px-4 py-2.5 text-sm font-medium">Behance</a>
-          <a href="#" class="chip px-4 py-2.5 text-sm font-medium">Dribbble</a> -->
-          <a href="https://github.com/Ajdavid-Dev/" class="chip px-4 py-2.5 text-sm font-medium">GitHub</a>
-          
-        </div>
-      </div>
-
-      <!-- Netlify-ready form -->
-      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-4">
-        <input type="hidden" name="form-name" value="contact" />
-        <p class="hidden"><label>Don't fill this: <input name="bot-field" /></label></p>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <label class="block"><span class="label block mb-2">Name</span><input name="name" required class="w-full bg-[color:var(--surface-2)] border hair rounded-2xl px-4 py-3 outline-none focus:border-[color:var(--accent)] transition" placeholder="Your name" /></label>
-          <label class="block"><span class="label block mb-2">Email</span><input name="email" type="email" required class="w-full bg-[color:var(--surface-2)] border hair rounded-2xl px-4 py-3 outline-none focus:border-[color:var(--accent)] transition" placeholder="you@company.com" /></label>
-        </div>
-        <label class="block"><span class="label block mb-2">Project</span><textarea name="message" rows="4" required class="w-full bg-[color:var(--surface-2)] border hair rounded-2xl px-4 py-3 outline-none focus:border-[color:var(--accent)] transition resize-none" placeholder="What are you building, and what do you need?"></textarea></label>
-        <button type="submit" class="btn btn-dark w-full py-3.5 font-semibold magnetic">Send message</button>
-      </form>
-    </div>
-  </section>
-
-  <footer class="mt-16 sm:mt-24 mb-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[color:var(--muted)]">
-    <p class="text-sm">© 2026 David Ajala — designed &amp; built end-to-end</p>
-    <a href="#top" class="text-sm hover:text-[color:var(--ink)] transition">Back to top ↑</a>
-  </footer>
 </main>
 
-<!-- Behaviour -->
-<script src="main.js"></script>
+<nav class="nav" aria-label="Story navigation">
+  <button class="nav-btn" id="prev" aria-label="Previous"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+  <span class="counter" id="counter" aria-live="polite"></span>
+  <button class="nav-btn" id="next" aria-label="Next">Continue <svg aria-hidden="true"><use href="#i-right"/></svg></button>
+</nav>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close photo"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+  <figure class="lb-fig"><img id="lbImg" alt="" /><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+  <p class="lb-count" id="lbCount"></p>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+/* =========================================================
+   YOUR PHOTOS
+   1. Next to index.html, create a folder called  photos
+   2. Put her pictures inside and name them 1.jpg, 2.jpg, 3.jpg ...
+   3. Edit the list below: add or remove lines, change captions.
+      Leave caption as "" to show a simple "No. 01" label.
+   ========================================================= */
+const PHOTOS = [
+  { src: "photos/1.jpg", caption: "" },
+  { src: "photos/2.jpg", caption: "" },
+  { src: "photos/3.jpg", caption: "" },
+  { src: "photos/4.jpg", caption: "" },
+  { src: "photos/5.jpg", caption: "" },
+  { src: "photos/6.jpg", caption: "" },
+];
+
+(() => {
+  "use strict";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = arr => arr[(Math.random() * arr.length) | 0];
+  const TAU = Math.PI * 2;
+  const pad = n => String(n).padStart(2, "0");
+
+  /* ============ Screens & navigation ============ */
+  const body = document.body;
+  const screens = Array.from(document.querySelectorAll(".screen"));
+  const total = screens.length;
+  const progress = document.getElementById("progress");
+  progress.setAttribute("aria-valuemax", total);
+  progress.innerHTML = "<span></span>".repeat(total);
+  const bars = Array.from(progress.children);
+  const prevBtn = document.getElementById("prev");
+  const nextBtn = document.getElementById("next");
+  const counter = document.getElementById("counter");
+  let current = 0;
+  let busy = false;
+  const nameOf = i => screens[i].dataset.name;
+
+  function syncUI() {
+    body.dataset.name = nameOf(current);
+    bars.forEach((b, i) => b.classList.toggle("done", i <= current));
+    progress.setAttribute("aria-valuenow", current + 1);
+    counter.innerHTML = `<b>${pad(current + 1)}</b> / ${pad(total)}`;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+    screens.forEach((s, i) => {
+      const on = i === current;
+      s.setAttribute("aria-hidden", on ? "false" : "true");
+      if (on) s.removeAttribute("inert"); else s.setAttribute("inert", "");
+    });
+  }
+
+  function go(n) {
+    if (n < 0 || n >= total || n === current || busy) return;
+    busy = true;
+    const from = screens[current], to = screens[n];
+    from.classList.remove("is-active");
+    from.classList.add("is-leaving");
+    setTimeout(() => { from.classList.remove("is-leaving"); from.scrollTop = 0; }, 950);
+    to.scrollTop = 0;
+    to.classList.add("is-active");
+    current = n;
+    syncUI();
+    onEnter(nameOf(n));
+    const heading = to.querySelector("h1, h2");
+    if (heading) setTimeout(() => heading.focus({ preventScroll: true }), 500);
+    setTimeout(() => { busy = false; }, 700);
+  }
+  const next = () => go(current + 1);
+  const prev = () => go(current - 1);
+
+  document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", next));
+  nextBtn.addEventListener("click", next);
+  prevBtn.addEventListener("click", prev);
+
+  document.addEventListener("keydown", e => {
+    if (lbOpen) {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") { e.preventDefault(); stepLightbox(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); stepLightbox(-1); }
+      return;
+    }
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); next(); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
+  });
+
+  function addSwipe(el, onLeft, onRight) {
+    let x = 0, y = 0, t = 0;
+    el.addEventListener("touchstart", e => { const p = e.changedTouches[0]; x = p.clientX; y = p.clientY; t = Date.now(); }, { passive: true });
+    el.addEventListener("touchend", e => {
+      const p = e.changedTouches[0], dx = p.clientX - x, dy = p.clientY - y;
+      if (Date.now() - t < 800 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) (dx < 0 ? onLeft : onRight)();
+    }, { passive: true });
+  }
+  addSwipe(document.getElementById("stage"), () => { if (!lbOpen) next(); }, () => { if (!lbOpen) prev(); });
+
+  function onEnter(name) {
+    if (name === "birthday" || name === "letter") startHearts(name === "letter" ? 1100 : 750);
+    else stopHearts();
+    if (name === "final") setTimeout(() => { if (nameOf(current) === "final") confettiRain(reduceMotion ? 40 : 180); }, 700);
+  }
+
+  /* ============ Gallery ============ */
+  const gallery = document.getElementById("gallery");
+  const TILTS = [-3, 2.2, -1.4, 2.8, -2.2, 1.5, -2.8, 1.8];
+  const loaded = [];
+
+  PHOTOS.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "polaroid";
+    b.style.setProperty("--tilt", TILTS[i % TILTS.length] + "deg");
+    b.style.setProperty("--i", i);
+    b.setAttribute("aria-label", p.caption ? `Open photo: ${p.caption}` : `Open photo ${i + 1}`);
+    const cap = p.caption ? escapeHTML(p.caption) : `<span class="no">No. ${pad(i + 1)}</span>`;
+    b.innerHTML = `
+      <span class="ph">
+        <img src="${encodeURI(p.src)}" alt="${p.caption ? escapeHTML(p.caption) : "Photo of Adenike"}" decoding="async" />
+        <span class="empty"><svg aria-hidden="true"><use href="#i-heart"/></svg>Photo ${i + 1}</span>
+      </span>
+      <span class="cap">${cap}</span>`;
+    const img = b.querySelector("img");
+    img.addEventListener("error", () => { b.classList.add("missing"); b.setAttribute("aria-label", `Photo ${i + 1} (not added yet)`); });
+    img.addEventListener("load", () => { loaded[i] = true; });
+    b.addEventListener("click", () => { if (!b.classList.contains("missing")) openLightbox(i); });
+    gallery.appendChild(b);
+  });
+
+  function escapeHTML(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  /* ============ Lightbox ============ */
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbCap = document.getElementById("lbCap");
+  const lbCount = document.getElementById("lbCount");
+  let lbOpen = false, lbIndex = 0, lbReturn = null;
+
+  const available = () => PHOTOS.map((_, i) => i).filter(i => !gallery.children[i].classList.contains("missing"));
+
+  function showLightbox(i) {
+    lbIndex = i;
+    const p = PHOTOS[i];
+    lbImg.src = p.src;
+    lbImg.alt = p.caption || "Photo of Adenike";
+    lbCap.innerHTML = p.caption ? escapeHTML(p.caption) : `<span style="font-family:var(--sans);font-style:normal;font-size:.62rem;letter-spacing:.28em;color:var(--gold-2)">NO. ${pad(i + 1)}</span>`;
+    const list = available();
+    lbCount.textContent = `${list.indexOf(i) + 1} / ${list.length}`;
+    const multi = list.length > 1;
+    document.getElementById("lbPrev").style.display = multi ? "" : "none";
+    document.getElementById("lbNext").style.display = multi ? "" : "none";
+  }
+  function openLightbox(i) {
+    lbReturn = document.activeElement;
+    showLightbox(i);
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    lbOpen = true;
+    setTimeout(() => document.getElementById("lbClose").focus(), 50);
+  }
+  function closeLightbox() {
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    lbOpen = false;
+    if (lbReturn) lbReturn.focus({ preventScroll: true });
+  }
+  function stepLightbox(d) {
+    const list = available();
+    if (list.length < 2) return;
+    const pos = list.indexOf(lbIndex);
+    showLightbox(list[(pos + d + list.length) % list.length]);
+  }
+  document.getElementById("lbClose").addEventListener("click", closeLightbox);
+  document.getElementById("lbPrev").addEventListener("click", () => stepLightbox(-1));
+  document.getElementById("lbNext").addEventListener("click", () => stepLightbox(1));
+  lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
+  addSwipe(lb, () => stepLightbox(1), () => stepLightbox(-1));
+
+  /* ============ Canvas sizing ============ */
+  const petalCanvas = document.getElementById("petals");
+  const pctx = petalCanvas.getContext("2d");
+  const confCanvas = document.getElementById("confetti");
+  const cctx = confCanvas.getContext("2d");
+  let W = 0, H = 0, DPR = 1;
+  const petals = [];
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    [[petalCanvas, pctx], [confCanvas, cctx]].forEach(([c, x]) => {
+      c.width = Math.round(W * DPR); c.height = Math.round(H * DPR);
+      c.style.width = W + "px"; c.style.height = H + "px";
+      x.setTransform(DPR, 0, 0, DPR, 0, 0);
+    });
+    const target = Math.round(Math.min(reduceMotion ? 12 : 46, Math.max(16, (W * H) / 23000)));
+    while (petals.length < target) petals.push(makePetal(true));
+    if (petals.length > target) petals.length = target;
+  }
+
+  /* ============ Rose petals & gold dust ============ */
+  const PETAL_COLORS = ["#D7263D", "#F2577A", "#FF8FAB", "#A3122F", "#FFB3C4", "#C81D3A"];
+
+  function makePetal(initial) {
+    const dust = Math.random() < 0.3;
+    return {
+      dust,
+      x: rand(0, W), y: initial ? rand(-20, H) : rand(-60, -12),
+      s: dust ? rand(1, 2.3) : rand(7, 14),
+      vy: dust ? rand(0.08, 0.3) : rand(0.25, 0.65),
+      vx: rand(-0.15, 0.25),
+      rot: rand(0, TAU), vr: rand(-0.012, 0.012),
+      sway: rand(0, TAU), swaySpeed: rand(0.004, 0.012),
+      flip: rand(0, TAU), flipSpeed: rand(0.01, 0.03),
+      color: pick(PETAL_COLORS),
+      alpha: dust ? rand(0.4, 0.95) : rand(0.45, 0.85),
+    };
+  }
+
+  function drawPetals() {
+    pctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < petals.length; i++) {
+      const p = petals[i];
+      p.sway += p.swaySpeed; p.flip += p.flipSpeed; p.rot += p.vr;
+      p.x += p.vx + Math.sin(p.sway) * 0.35; p.y += p.vy;
+      if (p.y > H + 30 || p.x < -40 || p.x > W + 40) { petals[i] = makePetal(false); continue; }
+      if (p.dust) {
+        pctx.globalAlpha = p.alpha * (0.5 + 0.5 * Math.sin(p.flip * 2));
+        pctx.fillStyle = "#F3D29A";
+        pctx.beginPath(); pctx.arc(p.x, p.y, p.s, 0, TAU); pctx.fill();
+        continue;
+      }
+      pctx.save();
+      pctx.translate(p.x, p.y);
+      pctx.rotate(p.rot);
+      pctx.scale(0.35 + 0.65 * Math.abs(Math.sin(p.flip)), 1);
+      pctx.globalAlpha = p.alpha;
+      const s = p.s;
+      const g = pctx.createLinearGradient(0, -s, 0, s);
+      g.addColorStop(0, p.color); g.addColorStop(1, "#5E0A1E");
+      pctx.fillStyle = g;
+      pctx.beginPath();
+      pctx.moveTo(0, -s);
+      pctx.bezierCurveTo(s * 0.95, -s * 0.55, s * 0.7, s * 0.75, 0, s);
+      pctx.bezierCurveTo(-s * 0.7, s * 0.75, -s * 0.95, -s * 0.55, 0, -s);
+      pctx.fill();
+      pctx.globalAlpha = p.alpha * 0.3;
+      pctx.strokeStyle = "#FFD1DC"; pctx.lineWidth = 0.8;
+      pctx.beginPath(); pctx.moveTo(0, -s * 0.6); pctx.quadraticCurveTo(s * 0.1, 0, 0, s * 0.7); pctx.stroke();
+      pctx.restore();
+    }
+    pctx.globalAlpha = 1;
+  }
+
+  /* ============ Confetti ============ */
+  const CONF_COLORS = ["#D7263D", "#F2577A", "#FF8FAB", "#FFD1DC", "#E9B872", "#FFF5F2", "#A3122F"];
+  let confetti = [];
+
+  function makeConfetti(x, y, vx, vy) {
+    const r = Math.random();
+    return {
+      x, y, vx, vy,
+      w: rand(5, 9), h: rand(8, 15), r: rand(2, 3.5),
+      rot: rand(0, TAU), vr: rand(-0.12, 0.12),
+      tilt: rand(0, TAU), vt: rand(0.05, 0.15),
+      color: pick(CONF_COLORS),
+      shape: r < 0.5 ? "rect" : r < 0.65 ? "circle" : "heart",
+      hs: rand(6, 10),
+    };
+  }
+  function confettiRain(n) { for (let i = 0; i < n; i++) confetti.push(makeConfetti(rand(0, W), rand(-H * 0.5, -10), rand(-1.2, 1.2), rand(1.5, 4))); }
+  function confettiBurst(x, y, n) {
+    for (let i = 0; i < n; i++) {
+      const a = rand(-Math.PI * 0.92, -Math.PI * 0.08), sp = rand(4, 11);
+      confetti.push(makeConfetti(x, y, Math.cos(a) * sp, Math.sin(a) * sp));
+    }
+  }
+  function drawHeart(ctx, s) {
+    ctx.beginPath();
+    ctx.moveTo(0, s * 0.35);
+    ctx.bezierCurveTo(-s, -s * 0.3, -s * 0.45, -s, 0, -s * 0.45);
+    ctx.bezierCurveTo(s * 0.45, -s, s, -s * 0.3, 0, s * 0.35);
+    ctx.fill();
+  }
+  function drawConfetti() {
+    cctx.clearRect(0, 0, W, H);
+    for (let i = confetti.length - 1; i >= 0; i--) {
+      const c = confetti[i];
+      c.vy += 0.09; c.vx *= 0.985; c.vy *= 0.985;
+      c.vx += Math.sin(c.tilt) * 0.03;
+      c.x += c.vx; c.y += c.vy; c.rot += c.vr; c.tilt += c.vt;
+      if (c.y > H + 30) { confetti.splice(i, 1); continue; }
+      cctx.save();
+      cctx.translate(c.x, c.y); cctx.rotate(c.rot);
+      cctx.fillStyle = c.color; cctx.globalAlpha = 0.95;
+      if (c.shape === "rect") { cctx.scale(1, Math.cos(c.tilt)); cctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); }
+      else if (c.shape === "circle") { cctx.beginPath(); cctx.arc(0, 0, c.r, 0, TAU); cctx.fill(); }
+      else { cctx.scale(Math.cos(c.tilt), 1); drawHeart(cctx, c.hs); }
+      cctx.restore();
+    }
+  }
+
+  function loop() { drawPetals(); drawConfetti(); requestAnimationFrame(loop); }
+
+  /* ============ Floating hearts ============ */
+  const heartsLayer = document.getElementById("hearts");
+  const HEART_COLORS = ["#D7263D", "#F2577A", "#FF8FAB", "#FFD1DC", "#E9B872"];
+  let heartTimer = null;
+
+  function spawnHeart() {
+    const el = document.createElement("span");
+    el.className = "float-heart";
+    const size = rand(10, 26);
+    el.style.left = rand(3, 97) + "%";
+    el.style.width = size + "px"; el.style.height = size + "px";
+    el.style.color = pick(HEART_COLORS);
+    el.style.setProperty("--dur", rand(7, 12).toFixed(2) + "s");
+    el.style.setProperty("--sway", rand(-50, 50).toFixed(0) + "px");
+    el.style.setProperty("--rot", rand(-28, 28).toFixed(0) + "deg");
+    el.style.setProperty("--o", rand(0.45, 0.85).toFixed(2));
+    el.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-heart"/></svg>';
+    el.addEventListener("animationend", () => el.remove());
+    heartsLayer.appendChild(el);
+  }
+  function startHearts(every) {
+    stopHearts();
+    body.classList.add("hearts-on");
+    if (reduceMotion) return;
+    for (let i = 0; i < 8; i++) setTimeout(spawnHeart, i * 220);
+    heartTimer = setInterval(spawnHeart, every);
+  }
+  function stopHearts() { clearInterval(heartTimer); heartTimer = null; body.classList.remove("hearts-on"); }
+
+  /* ============ Cake details ============ */
+  function dripPath(x, y, w, r, base, seed) {
+    let d = `M${x} ${y + r} Q${x} ${y} ${x + r} ${y} H${x + w - r} Q${x + w} ${y} ${x + w} ${y + r} V${y + base}`;
+    const n = Math.max(4, Math.round(w / 13)), seg = w / n;
+    for (let k = n; k > 0; k--) {
+      const x1 = x + k * seg, x0 = x + (k - 1) * seg;
+      const depth = base * (0.5 + (((k * 37 + seed * 11) % 7) / 7) * 1.6);
+      d += ` C${(x1 - seg * 0.08).toFixed(1)} ${(y + base + depth).toFixed(1)}, ${(x0 + seg * 0.08).toFixed(1)} ${(y + base + depth).toFixed(1)}, ${x0.toFixed(1)} ${y + base}`;
+    }
+    return d + " Z";
+  }
+  function beads(group, x, y, w, step) {
+    const ns = "http://www.w3.org/2000/svg";
+    for (let bx = x + 5; bx <= x + w - 4; bx += step) {
+      const c = document.createElementNS(ns, "circle");
+      c.setAttribute("cx", bx.toFixed(1)); c.setAttribute("cy", y); c.setAttribute("r", "1.9");
+      group.appendChild(c);
+    }
+  }
+  document.getElementById("drip1").setAttribute("d", dripPath(40, 128, 160, 7, 9, 3));
+  document.getElementById("drip2").setAttribute("d", dripPath(72, 80, 96, 6, 7, 5));
+  beads(document.getElementById("beads1"), 40, 194, 160, 6.5);
+  beads(document.getElementById("beads2"), 72, 128.5, 96, 6.5);
+
+  /* ============ Candle wish ============ */
+  const candle = document.getElementById("candle");
+  const cake = document.getElementById("cake");
+  const hint = document.getElementById("hint");
+  let blown = false;
+
+  function blowCandle() {
+    if (blown) return;
+    blown = true;
+    cake.classList.add("blown");
+    hint.style.opacity = 0;
+    setTimeout(() => { hint.textContent = "Your wish is on its way"; hint.style.opacity = 1; }, 450);
+    const r = candle.getBoundingClientRect();
+    confettiBurst(r.left + r.width / 2, r.top + r.height * 0.3, reduceMotion ? 30 : 130);
+    if (navigator.vibrate) { try { navigator.vibrate(18); } catch (_) {} }
+  }
+  function resetCandle() {
+    blown = false;
+    cake.classList.remove("blown");
+    hint.textContent = "Tap the candle & make a wish";
+    hint.style.opacity = "";
+  }
+  candle.addEventListener("click", blowCandle);
+  candle.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); blowCandle(); } });
+
+  document.getElementById("replay").addEventListener("click", () => {
+    confetti = [];
+    go(0);
+    setTimeout(resetCandle, 900);
+  });
+
+  /* ============ Init ============ */
+  window.addEventListener("resize", resize);
+  resize();
+  syncUI();
+  requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
