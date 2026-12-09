@@ -556,7 +556,7 @@
   <section class="screen" data-name="else" aria-labelledby="t-else">
     <div class="inner letter">
       <p class="eyebrow r" style="--d:.05s">I want you to know</p>
-      <h2 class="title r" id="t-else" tabindex="-1" style="--d:.2s">There's something<em>else&hellip;</em></h2>
+      <h2 class="title r" id="t-else" tabindex="-1" style="--d:.2s">There's something <em>else&hellip;</em></h2>
       <div class="rule r" style="--d:.4s"></div>
       <div class="body">
         <p class="r dropcap" style="--d:.6s">I know things didn't quite go the way I might have imagined, and that's okay.</p>
@@ -656,7 +656,7 @@
         <p class="r soft" style="--d:1.05s">I hope today reminds you how much of a gift your existence is.</p>
         <p class="r" style="--d:1.35s"><span class="em-line">Enjoy your day. You deserve it.</span></p>
       </div>
-      <p class="signature r" style="--d:1.75s"><small>Signed</small>Someone who thought of you today.<svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></p>
+      <p class="signature r" style="--d:1.75s"><small>Signed</small>Someone who has been thinking about you.<svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></p>
       <button class="btn btn-ghost r" id="replay" style="--d:2.1s"><svg aria-hidden="true"><use href="#i-replay"/></svg>Replay</button>
     </div>
   </section>
@@ -706,6 +706,8 @@ const VOLUME = 0.35;
       (a still image shown before the video plays)
    ========================================================= */
 const PHOTOS = [
+  { src: "photos/12.jpeg", caption: "" },
+  { src: "photos/13.mp4", caption: "" },
   { src: "photos/1.webp",  caption: "" },
   { src: "photos/2.webp",  caption: "" },
   { src: "photos/3.webp",  caption: "" },
@@ -717,8 +719,6 @@ const PHOTOS = [
   { src: "photos/9.mp4",  caption: "" },
   { src: "photos/10.mp4", caption: "" },
   { src: "photos/11.jpeg", caption: "" },
-  { src: "photos/12.jpeg", caption: "" },
-  { src: "photos/13.mp4", caption: "" },
 ];
 
 (() => {
